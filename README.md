@@ -3,6 +3,8 @@
 一个纯静态的个人博客，同一份内容，三种气质：**科技 / 古风 / 简约**。
 没有构建步骤、没有框架、没有外部依赖，克隆下来双击 `index.html` 就能看。
 
+**线上地址：<https://yiliya202.github.io/xingcha-notes/>**
+
 ![三套主题](assets/img/preview.png)
 
 ## 特性
@@ -61,6 +63,12 @@ npx serve .
 新增文章时，把对象放进 `POSTS` 数组最前面（首页按数组顺序展示，第一篇会作为大卡片）。
 
 ## 发布到 GitHub Pages
+
+本仓库已经启用 Pages（`main` 分支 / 根目录），**每次 push 后会自动重新构建**，约一分钟生效：
+
+> <https://yiliya202.github.io/xingcha-notes/>
+
+如果要迁移到自己的仓库：
 
 1. 新建一个公开仓库（例如 `xingcha-notes`）
 2. 把本目录全部文件推送到 `main` 分支
