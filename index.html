@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="tech">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>星槎手记 · 在代码与星河之间</title>
+  <meta name="description" content="星槎手记：一个关于代码、阅读与生活的个人博客。同一份内容，三种气质——科技、古风、简约。">
+  <meta name="author" content="沈砚">
+  <meta name="theme-color" content="#05070f">
+  <meta property="og:title" content="星槎手记">
+  <meta property="og:description" content="在代码与星河之间，记录一些微光。">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('theme');
+        var t = q || localStorage.getItem('xc-theme') || 'tech';
+        if (['tech', 'guofeng', 'minimal'].indexOf(t) < 0) t = 'tech';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'tech');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="星槎手记 首页">
+        <span class="brand-mark" aria-hidden="true">星</span>
+        <span class="brand-text">
+          星槎手记
+          <span class="brand-sub">Xingcha Notes</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#posts">文章</a>
+        <a href="#about">关于</a>
+        <a href="https://github.com/yiliya202" data-github target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="切换主题">
+        <button type="button" data-set-theme="tech" aria-pressed="true">科技</button>
+        <button type="button" data-set-theme="guofeng" aria-pressed="false">古风</button>
+        <button type="button" data-set-theme="minimal" aria-pressed="false">简约</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>PERSONAL BLOG · 二〇二六</p>
+        <h1 class="hero-title">
+          <span class="line">以手写心，</span>
+          <span class="line accent">以码为舟。</span>
+        </h1>
+        <p class="hero-lede"><span id="tagline">在代码与星河之间，记录一些微光。</span></p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#posts">开始阅读 <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn btn--ghost" href="#about">关于我</a>
+        </div>
+        <div class="hero-meta">
+          <span><span id="post-count-hero">5</span> 篇文章</span>
+          <span>3 种主题</span>
+          <span>LOCAL <span id="clock">--:--:--</span></span>
+        </div>
+      </div>
+
+      <div class="ornament" aria-hidden="true">
+        <span class="ring ring--outer"></span>
+        <span class="ring ring--inner"></span>
+        <span class="ring ring--dash"></span>
+        <span class="ornament-glyph">星</span>
+        <span class="ornament-label">Xingcha&nbsp;Notes</span>
+        <span class="ornament-seal">手记</span>
+      </div>
+    </section>
+
+    <section class="section" id="posts">
+      <div class="section-head">
+        <h2 class="section-title"><span class="idx">01</span>文章</h2>
+        <p class="section-note"><span id="post-count">5</span> posts · since 2026</p>
+      </div>
+
+      <div class="toolbar">
+        <div class="chips" id="chips" role="group" aria-label="按标签筛选"></div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5"></circle>
+            <path d="M16 16l4.5 4.5" stroke-linecap="round"></path>
+          </svg>
+          <input id="search" type="search" placeholder="搜索标题、摘要或标签" autocomplete="off" aria-label="搜索文章">
+        </label>
+      </div>
+
+      <div class="post-grid" id="post-grid"></div>
+      <noscript><p class="empty">文章列表需要启用 JavaScript 才能显示。</p></noscript>
+    </section>
+
+    <section class="section" id="about">
+      <div class="section-head">
+        <h2 class="section-title"><span class="idx">02</span>关于</h2>
+        <p class="section-note">about this site</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-card reveal">
+          <p class="about-lead" id="about-lead"></p>
+          <div class="about-text" id="about-text"></div>
+          <div class="socials" id="socials"></div>
+        </div>
+        <div class="about-card reveal" style="--d:80ms">
+          <dl class="facts" id="facts"></dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© <span id="year">2026</span> <span id="footer-author">沈砚</span> · 星槎手记</span>
+      <span class="sig">以手写心，以码为舟</span>
+      <div class="footer-links">
+        <a href="https://github.com/yiliya202" data-github target="_blank" rel="noopener">GitHub</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

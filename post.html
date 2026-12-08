@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="tech">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>文章 · 星槎手记</title>
+  <meta name="description" content="星槎手记的文章。">
+  <meta name="theme-color" content="#05070f">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>
+    (function () {
+      try {
+        var q = new URLSearchParams(location.search).get('theme');
+        var t = q || localStorage.getItem('xc-theme') || 'tech';
+        if (['tech', 'guofeng', 'minimal'].indexOf(t) < 0) t = 'tech';
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'tech');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <div class="bg-aurora" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="post-progress" id="progress"></div>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="星槎手记 首页">
+        <span class="brand-mark" aria-hidden="true">星</span>
+        <span class="brand-text">
+          星槎手记
+          <span class="brand-sub">Xingcha Notes</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="index.html#posts">文章</a>
+        <a href="index.html#about">关于</a>
+        <a href="https://github.com/yiliya202" data-github target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <div class="theme-switch" role="group" aria-label="切换主题">
+        <button type="button" data-set-theme="tech" aria-pressed="true">科技</button>
+        <button type="button" data-set-theme="guofeng" aria-pressed="false">古风</button>
+        <button type="button" data-set-theme="minimal" aria-pressed="false">简约</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <header class="post-head">
+      <div class="post-kicker">
+        <a href="index.html">← 全部文章</a>
+      </div>
+      <h1 class="post-title" id="post-title">正在载入…</h1>
+      <div class="post-meta" id="post-meta"></div>
+    </header>
+
+    <div class="post-layout" id="post-layout">
+      <div class="post-main">
+        <article class="prose" id="post-body"></article>
+      </div>
+      <aside class="toc" id="toc" aria-label="文章目录">
+        <p class="toc-title">Contents</p>
+        <nav id="toc-nav"></nav>
+      </aside>
+    </div>
+
+    <div class="post-layout" id="post-missing" hidden>
+      <div class="empty">
+        <p>没有找到这篇文章。</p>
+        <p>它可能被移动或删除了，<a href="index.html#posts">回到文章列表</a> 看看别的。</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© <span id="year">2026</span> <span id="footer-author">沈砚</span> · 星槎手记</span>
+      <span class="sig">以手写心，以码为舟</span>
+      <div class="footer-links">
+        <a href="https://github.com/yiliya202" data-github target="_blank" rel="noopener">GitHub</a>
+        <a href="#top">回到顶部 ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
